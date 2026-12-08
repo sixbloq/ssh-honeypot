@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssh-honeypot"
+version = "0.1.0"
+description = "Honeypot SSH de baja interacción: captura credenciales y comandos sin ejecutar nada."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SSH Honeypot contributors" }]
+keywords = ["honeypot", "ssh", "security", "blue-team", "paramiko"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = ["paramiko>=3.4"]
+
+[project.scripts]
+ssh-honeypot = "sshhoneypot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sshhoneypot*"]
